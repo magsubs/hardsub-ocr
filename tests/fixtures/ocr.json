@@ -1,0 +1,2425 @@
+{
+  "filters": {
+    "scan": "fps=2.5:start_time=0:round=up,scale=1920:1080,crop=1920:160:0:840,format=gray",
+    "band": "fps=10:start_time=0:round=up,crop=iw:ih*0.34:0:ih*0.66,scale=480:90,format=gray",
+    "top": "fps=2.5:start_time=0:round=up,scale=1920:1080,crop=1920:290:0:760,format=rgb24"
+  },
+  "frame_plan": [
+    {
+      "name": "single_bottom",
+      "spans": [
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      "step": 0.4,
+      "region": "bottom",
+      "filter": "fps=2.500000:start_time=0:round=up,crop=iw:ih*0.34:0:ih*0.66,scale=1280:-1",
+      "span_plans": [
+        {
+          "seek": null,
+          "duration": "2.000",
+          "count": 5
+        }
+      ],
+      "labels": [
+        0.0,
+        0.4,
+        0.8,
+        1.2,
+        1.6
+      ]
+    },
+    {
+      "name": "seek_top",
+      "spans": [
+        [
+          1.0,
+          1.6
+        ]
+      ],
+      "step": 0.4,
+      "region": "top",
+      "filter": "fps=2.500000:start_time=0:round=up,crop=iw:ih*0.34:0:ih*0.00,scale=1280:-1",
+      "span_plans": [
+        {
+          "seek": "1.000",
+          "duration": "0.600",
+          "count": 2
+        }
+      ],
+      "labels": [
+        1.0,
+        1.4
+      ]
+    },
+    {
+      "name": "two_spans_center",
+      "spans": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          2.1
+        ]
+      ],
+      "step": 0.4,
+      "region": "center",
+      "filter": "fps=2.500000:start_time=0:round=up,crop=iw:ih*0.40:0:ih*0.30,scale=1280:-1",
+      "span_plans": [
+        {
+          "seek": null,
+          "duration": "1.000",
+          "count": 3
+        },
+        {
+          "seek": "2.000",
+          "duration": "0.100",
+          "count": 1
+        }
+      ],
+      "labels": [
+        0.0,
+        0.4,
+        0.8,
+        2.0
+      ]
+    },
+    {
+      "name": "coarse",
+      "spans": [
+        [
+          0.0,
+          2.4
+        ]
+      ],
+      "step": 1.0,
+      "region": "bottom",
+      "filter": "fps=1.000000:start_time=0:round=up,crop=iw:ih*0.34:0:ih*0.66,scale=1280:-1",
+      "span_plans": [
+        {
+          "seek": null,
+          "duration": "2.400",
+          "count": 3
+        }
+      ],
+      "labels": [
+        0.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "merge_spans": [
+    {
+      "name": "overlap",
+      "intervals": [
+        [
+          5,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          9,
+          9.5
+        ]
+      ],
+      "duration": 20.0,
+      "gap": 0.0,
+      "output": [
+        [
+          1.0,
+          4.0
+        ],
+        [
+          5.0,
+          7.0
+        ],
+        [
+          9.0,
+          9.5
+        ]
+      ]
+    },
+    {
+      "name": "gap_merge",
+      "intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          1.5,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "duration": 10.0,
+      "gap": 1.0,
+      "output": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          4.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "name": "clamped",
+      "intervals": [
+        [
+          -2,
+          0.5
+        ],
+        [
+          9,
+          25
+        ]
+      ],
+      "duration": 10.0,
+      "gap": 0.0,
+      "output": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          9.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "name": "invalid",
+      "intervals": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "duration": 10.0,
+      "gap": 0.0,
+      "output": []
+    }
+  ],
+  "band_scan": [
+    {
+      "name": "not_found",
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        }
+      ],
+      "output": []
+    },
+    {
+      "name": "single",
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            100
+          ]
+        },
+        {
+          "rows": [
+            100
+          ]
+        },
+        {
+          "rows": []
+        }
+      ],
+      "output": [
+        [
+          0.4,
+          1.2
+        ]
+      ]
+    },
+    {
+      "name": "multi",
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        {
+          "rows": [
+            90
+          ]
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            120
+          ]
+        },
+        {
+          "rows": [
+            120
+          ]
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            100
+          ]
+        }
+      ],
+      "output": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.8,
+          1.6
+        ],
+        [
+          2.4,
+          2.8
+        ]
+      ]
+    },
+    {
+      "name": "threshold",
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        {
+          "rows": [
+            10
+          ],
+          "bright": 50
+        },
+        {
+          "rows": [
+            10
+          ],
+          "bright": 51
+        }
+      ],
+      "output": [
+        [
+          0.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "name": "two_rows_each_below",
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        {
+          "rows": [
+            10,
+            20
+          ],
+          "bright": 40
+        }
+      ],
+      "output": []
+    }
+  ],
+  "band_track": [
+    {
+      "name": "empty",
+      "spans": [],
+      "output": null
+    },
+    {
+      "name": "static",
+      "spans": [
+        {
+          "start": 0.0,
+          "frames": [
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ],
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ]
+          ]
+        }
+      ],
+      "output": {
+        "times": [
+          0.0,
+          0.1
+        ],
+        "pixels": [
+          56,
+          56
+        ],
+        "change": [
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "moved",
+      "spans": [
+        {
+          "start": 0.0,
+          "frames": [
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ],
+            [
+              {
+                "x": 199,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 200,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ]
+          ]
+        }
+      ],
+      "output": {
+        "times": [
+          0.0,
+          0.1
+        ],
+        "pixels": [
+          56,
+          56
+        ],
+        "change": [
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "name": "small_mask",
+      "spans": [
+        {
+          "start": 0.0,
+          "frames": [
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 32,
+                "h": 22,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 30,
+                "h": 20,
+                "value": 255
+              }
+            ],
+            [
+              {
+                "x": 199,
+                "y": 19,
+                "w": 32,
+                "h": 22,
+                "value": 0
+              },
+              {
+                "x": 200,
+                "y": 20,
+                "w": 30,
+                "h": 20,
+                "value": 255
+              }
+            ]
+          ]
+        }
+      ],
+      "output": {
+        "times": [
+          0.0,
+          0.1
+        ],
+        "pixels": [
+          96,
+          96
+        ],
+        "change": [
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "name": "large_mask",
+      "spans": [
+        {
+          "start": 0.0,
+          "frames": [
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 52,
+                "h": 42,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 50,
+                "h": 40,
+                "value": 255
+              }
+            ],
+            [
+              {
+                "x": 199,
+                "y": 19,
+                "w": 52,
+                "h": 42,
+                "value": 0
+              },
+              {
+                "x": 200,
+                "y": 20,
+                "w": 50,
+                "h": 40,
+                "value": 255
+              }
+            ]
+          ]
+        }
+      ],
+      "output": {
+        "times": [
+          0.0,
+          0.1
+        ],
+        "pixels": [
+          176,
+          176
+        ],
+        "change": [
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "name": "two_spans",
+      "spans": [
+        {
+          "start": 0.0,
+          "frames": [
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ],
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ]
+          ]
+        },
+        {
+          "start": 2.0,
+          "frames": [
+            [
+              {
+                "x": 19,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 20,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ],
+            [
+              {
+                "x": 199,
+                "y": 19,
+                "w": 22,
+                "h": 12,
+                "value": 0
+              },
+              {
+                "x": 200,
+                "y": 20,
+                "w": 20,
+                "h": 10,
+                "value": 255
+              }
+            ]
+          ]
+        }
+      ],
+      "output": {
+        "times": [
+          0.0,
+          0.1,
+          2.0,
+          2.1
+        ],
+        "pixels": [
+          56,
+          56,
+          56,
+          56
+        ],
+        "change": [
+          1.0,
+          0.0,
+          1.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "hardsub_top": [
+    {
+      "name": "white_text",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 20,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          20,
+          21
+        ]
+      ],
+      "y0": 760,
+      "top": 780,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "yellow_text",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 30,
+            "w": 40,
+            "h": 2,
+            "r": 255,
+            "g": 200,
+            "b": 50
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          30,
+          31
+        ]
+      ],
+      "y0": 760,
+      "top": 790,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "mixed",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 40,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          },
+          {
+            "x": 200,
+            "y": 35,
+            "w": 40,
+            "h": 2,
+            "r": 255,
+            "g": 200,
+            "b": 50
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          35,
+          36,
+          40,
+          41
+        ]
+      ],
+      "y0": 760,
+      "top": 795,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "no_text",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        []
+      ],
+      "row_hits": [
+        []
+      ],
+      "y0": 760,
+      "top": null,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "reflective_wide",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 0,
+            "y": 10,
+            "w": 800,
+            "h": 20,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        []
+      ],
+      "y0": 760,
+      "top": null,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "top_at_edge",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 0,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          0,
+          1
+        ]
+      ],
+      "y0": 760,
+      "top": null,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "edge_below_bright_top",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 0,
+            "w": 100,
+            "h": 1,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          },
+          {
+            "x": 200,
+            "y": 30,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          0,
+          30,
+          31
+        ]
+      ],
+      "y0": 760,
+      "top": 790,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "multi_row",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 10,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          },
+          {
+            "x": 200,
+            "y": 40,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          10,
+          11,
+          40,
+          41
+        ]
+      ],
+      "y0": 760,
+      "top": 770,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "multi_frame_min",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 20,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ],
+        [
+          {
+            "x": 200,
+            "y": 5,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          20,
+          21
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "y0": 760,
+      "top": 765,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "count_at_min",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 0,
+            "y": 10,
+            "w": 50,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        []
+      ],
+      "y0": 760,
+      "top": null,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "count_above_min",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 0,
+            "y": 10,
+            "w": 51,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          10,
+          11
+        ]
+      ],
+      "y0": 760,
+      "top": 770,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "yellow_at_threshold",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 0,
+            "y": 15,
+            "w": 10,
+            "h": 2,
+            "r": 255,
+            "g": 200,
+            "b": 50
+          }
+        ]
+      ],
+      "row_hits": [
+        []
+      ],
+      "y0": 760,
+      "top": null,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "yellow_above_threshold",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 0,
+            "y": 15,
+            "w": 11,
+            "h": 2,
+            "r": 255,
+            "g": 200,
+            "b": 50
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          15,
+          16
+        ]
+      ],
+      "y0": 760,
+      "top": 775,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "wide_then_narrow",
+      "a": 0.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 0,
+            "y": 10,
+            "w": 800,
+            "h": 5,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          },
+          {
+            "x": 200,
+            "y": 30,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          30,
+          31
+        ]
+      ],
+      "y0": 760,
+      "top": 790,
+      "scan_start": "0.05",
+      "scan_duration": "1.90"
+    },
+    {
+      "name": "short_segment",
+      "a": 0.0,
+      "b": 0.2,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 20,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          20,
+          21
+        ]
+      ],
+      "y0": 760,
+      "top": 780,
+      "scan_start": "0.00",
+      "scan_duration": "0.40"
+    },
+    {
+      "name": "long_segment",
+      "a": 1.0,
+      "b": 2.0,
+      "thr": 245,
+      "min_px": 50,
+      "frames": [
+        [
+          {
+            "x": 200,
+            "y": 20,
+            "w": 100,
+            "h": 2,
+            "r": 255,
+            "g": 255,
+            "b": 255
+          }
+        ]
+      ],
+      "row_hits": [
+        [
+          20,
+          21
+        ]
+      ],
+      "y0": 760,
+      "top": 780,
+      "scan_start": "1.05",
+      "scan_duration": "0.90"
+    }
+  ],
+  "merge": [
+    {
+      "name": "watermark",
+      "step": 0.4,
+      "duration": 20.0,
+      "band": null,
+      "seq": [
+        [
+          0.0,
+          [
+            "JoBlo",
+            "Where were you last night?"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "JoBlo",
+            "Where were you last night?"
+          ]
+        ],
+        [
+          0.8,
+          [
+            "JoBlo",
+            "Where were you last night?"
+          ]
+        ],
+        [
+          1.2,
+          [
+            "JoBlo"
+          ]
+        ],
+        [
+          1.6,
+          [
+            "JoBlo",
+            "I was at home."
+          ]
+        ],
+        [
+          2.0,
+          [
+            "JoBlo",
+            "I was at home."
+          ]
+        ],
+        [
+          2.4,
+          [
+            "JoBlo",
+            "I was at home."
+          ]
+        ],
+        [
+          2.8,
+          [
+            "JoBlo"
+          ]
+        ],
+        [
+          3.2,
+          [
+            "JoBlo",
+            "Don't lie to me."
+          ]
+        ],
+        [
+          3.6,
+          [
+            "JoBlo",
+            "Don't lie to me."
+          ]
+        ],
+        [
+          4.0,
+          [
+            "JoBlo",
+            "Don't lie to me."
+          ]
+        ],
+        [
+          4.4,
+          [
+            "JoBlo"
+          ]
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "Where were you last night?"
+        },
+        {
+          "from": 1.4,
+          "to": 2.6,
+          "text": "I was at home."
+        },
+        {
+          "from": 3.0,
+          "to": 4.2,
+          "text": "Don't lie to me."
+        }
+      ]
+    },
+    {
+      "name": "fade_in",
+      "step": 0.4,
+      "duration": 2.0,
+      "band": null,
+      "seq": [
+        [
+          0.0,
+          [
+            "One day to g"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "One day to go,"
+          ]
+        ],
+        [
+          0.8,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 0.6,
+          "text": "One day to go,"
+        }
+      ]
+    },
+    {
+      "name": "short_then_long",
+      "step": 0.4,
+      "duration": 3.0,
+      "band": null,
+      "seq": [
+        [
+          0.0,
+          [
+            "Okay."
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Okay."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Okay, let's go."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Okay, let's go."
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 0.8,
+          "text": "Okay."
+        },
+        {
+          "from": 0.8,
+          "to": 1.4,
+          "text": "Okay, let's go."
+        }
+      ]
+    },
+    {
+      "name": "band_flicker",
+      "step": 0.4,
+      "duration": 3.0,
+      "band": {
+        "times": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6,
+          2.7,
+          2.8,
+          2.9
+        ],
+        "pixels": [
+          0,
+          0,
+          0,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "change": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "seq": [
+        [
+          0.0,
+          []
+        ],
+        [
+          0.4,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Take tbe money n0w."
+          ]
+        ],
+        [
+          1.6,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          2.0,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.3,
+          "to": 1.8,
+          "text": "Take the money now."
+        }
+      ]
+    },
+    {
+      "name": "band_edges",
+      "step": 0.4,
+      "duration": 3.0,
+      "band": {
+        "times": [
+          0.35,
+          0.75,
+          1.15,
+          1.55,
+          1.95
+        ],
+        "pixels": [
+          300,
+          300,
+          300,
+          300,
+          300
+        ],
+        "change": [
+          0.95,
+          0.0,
+          0.0,
+          0.97,
+          0.0
+        ]
+      },
+      "seq": [
+        [
+          0.4,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.35,
+          "to": 1.55,
+          "text": "Take the money now."
+        }
+      ]
+    },
+    {
+      "name": "repeat_merge",
+      "step": 0.4,
+      "duration": 2.0,
+      "band": null,
+      "seq": [
+        [
+          0.0,
+          [
+            "Wait."
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Wait."
+          ]
+        ],
+        [
+          0.8,
+          []
+        ],
+        [
+          1.2,
+          [
+            "Wait."
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 1.4,
+          "text": "Wait."
+        }
+      ]
+    },
+    {
+      "name": "scene_line_vote",
+      "step": 0.4,
+      "duration": 2.0,
+      "band": null,
+      "seq": [
+        [
+          0.0,
+          [
+            "Where were you last night?",
+            "AMBULANSE"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Where were you last night?",
+            "AMBULANSE"
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Where were you last night?"
+          ]
+        ],
+        [
+          1.2,
+          []
+        ],
+        [
+          1.6,
+          [
+            "I was at home."
+          ]
+        ],
+        [
+          2.0,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "Where were you last night?"
+        },
+        {
+          "from": 1.4,
+          "to": 1.8,
+          "text": "I was at home."
+        }
+      ]
+    },
+    {
+      "name": "duration_clamp",
+      "step": 0.4,
+      "duration": 0.7,
+      "band": null,
+      "seq": [
+        [
+          0.0,
+          [
+            "Hello."
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Hello."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Next line."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Next line."
+          ]
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 0.7,
+          "text": "Hello."
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "name": "median_beats_noisy_first",
+      "readings": [
+        [
+          "You're doing I well"
+        ],
+        [
+          "You're doing well"
+        ],
+        [
+          "You're doing well"
+        ]
+      ],
+      "text": "You're doing well"
+    },
+    {
+      "name": "voting_tie",
+      "readings": [
+        [
+          "a b c"
+        ],
+        [
+          "a b c d"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "text": "a b c"
+    },
+    {
+      "name": "scene_line_dropped",
+      "readings": [
+        [
+          "Where were you last night?",
+          "AMBULANSE"
+        ],
+        [
+          "Where were you last night?",
+          "AMBULANSE"
+        ],
+        [
+          "Where were you last night?"
+        ]
+      ],
+      "text": "Where were you last night?"
+    },
+    {
+      "name": "late_second_speaker",
+      "readings": [
+        [
+          "-Hey..."
+        ],
+        [
+          "-Hey..."
+        ],
+        [
+          "Where are you?"
+        ],
+        [
+          "Where are you?"
+        ],
+        [
+          "Where are you?"
+        ]
+      ],
+      "text": "-Hey... Where are you?"
+    },
+    {
+      "name": "empty",
+      "readings": [
+        [],
+        []
+      ],
+      "text": ""
+    }
+  ],
+  "clean": [
+    {
+      "input": "I was... maybe",
+      "output": "I was... maybe"
+    },
+    {
+      "input": "Wait... what",
+      "output": "Wait... what"
+    },
+    {
+      "input": "Mr. and",
+      "output": "Mr. and"
+    },
+    {
+      "input": "I'm...",
+      "output": "I'm..."
+    },
+    {
+      "input": "I'm... sorry",
+      "output": "I'm... sorry"
+    },
+    {
+      "input": "O.K.",
+      "output": "O.K."
+    },
+    {
+      "input": "Plan B begins now.",
+      "output": "Plan B begins now."
+    },
+    {
+      "input": "why I wanted a baby. trec",
+      "output": "why I wanted a baby."
+    },
+    {
+      "input": "You truly t try",
+      "output": "You truly try"
+    },
+    {
+      "input": "ANGE After the storm",
+      "output": "After the storm"
+    },
+    {
+      "input": "something g has",
+      "output": "something has"
+    },
+    {
+      "input": "because e I see",
+      "output": "because I see"
+    },
+    {
+      "input": "Hello (2024)",
+      "output": "Hello"
+    },
+    {
+      "input": "Hello (|x)",
+      "output": "Hello"
+    },
+    {
+      "input": "你好",
+      "output": ""
+    }
+  ],
+  "non_dialogue": [
+    {
+      "name": "mixed_punctuation",
+      "cues": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "It's 1985."
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "Call 911!"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "Station Seven 2049"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "text": "EP-81933566"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "text": "454"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "text": "Where are you going now?"
+        }
+      ],
+      "kept": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "It's 1985."
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "Call 911!"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "Station Seven 2049"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "text": "Where are you going now?"
+        }
+      ]
+    },
+    {
+      "name": "signage_dropped",
+      "cues": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "It's one of those days."
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "Where are you going now?"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "THE END"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "text": "No way out of this."
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "text": "BT·082VN"
+        }
+      ],
+      "kept": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "It's one of those days."
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "Where are you going now?"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "text": "No way out of this."
+        }
+      ]
+    },
+    {
+      "name": "signage_only",
+      "cues": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "THE END"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "EP-1"
+        }
+      ],
+      "kept": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "THE END"
+        }
+      ]
+    },
+    {
+      "name": "speaker_dashes",
+      "cues": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "-No"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "-You have to go."
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "Where are you going now?"
+        }
+      ],
+      "kept": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "-No"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "-You have to go."
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "Where are you going now?"
+        }
+      ]
+    }
+  ],
+  "asr_fill": [
+    {
+      "name": "spanish_echoes",
+      "asr": [
+        {
+          "from": 6.0,
+          "to": 7.0,
+          "text": "Vamos a la casa."
+        },
+        {
+          "from": 9.0,
+          "to": 10.0,
+          "text": "Te quiero."
+        },
+        {
+          "from": 12.0,
+          "to": 13.0,
+          "text": "No me digas eso."
+        },
+        {
+          "from": 15.0,
+          "to": 16.0,
+          "text": "Dime la verdad."
+        },
+        {
+          "from": 18.0,
+          "to": 19.0,
+          "text": "Ella no sabe nada."
+        },
+        {
+          "from": 21.0,
+          "to": 22.0,
+          "text": "Lo siento mucho."
+        },
+        {
+          "from": 24.0,
+          "to": 25.0,
+          "text": "Me voy mañana."
+        }
+      ],
+      "ocr": [
+        {
+          "from": 0.0,
+          "to": 2.0,
+          "text": "Let's go home."
+        }
+      ],
+      "kept": []
+    },
+    {
+      "name": "english_with_names",
+      "asr": [
+        {
+          "from": 10.0,
+          "to": 11.0,
+          "text": "Let's grab a café."
+        },
+        {
+          "from": 12.0,
+          "to": 13.0,
+          "text": "Where is José?"
+        },
+        {
+          "from": 14.0,
+          "to": 15.0,
+          "text": "I don't know what you mean."
+        }
+      ],
+      "ocr": [
+        {
+          "from": 0.0,
+          "to": 2.0,
+          "text": "Where have you been?"
+        }
+      ],
+      "kept": [
+        {
+          "from": 10.0,
+          "to": 11.0,
+          "text": "Let's grab a café."
+        },
+        {
+          "from": 12.0,
+          "to": 13.0,
+          "text": "Where is José?"
+        },
+        {
+          "from": 14.0,
+          "to": 15.0,
+          "text": "I don't know what you mean."
+        }
+      ]
+    },
+    {
+      "name": "echo_dropped",
+      "asr": [
+        {
+          "from": 2.0,
+          "to": 3.0,
+          "text": "Let's go home."
+        },
+        {
+          "from": 20.0,
+          "to": 21.0,
+          "text": "I know."
+        }
+      ],
+      "ocr": [
+        {
+          "from": 0.0,
+          "to": 2.0,
+          "text": "Let's go home."
+        }
+      ],
+      "kept": [
+        {
+          "from": 20.0,
+          "to": 21.0,
+          "text": "I know."
+        }
+      ]
+    },
+    {
+      "name": "empty_asr",
+      "asr": [],
+      "ocr": [
+        {
+          "from": 0.0,
+          "to": 2.0,
+          "text": "Let's go home."
+        }
+      ],
+      "kept": []
+    },
+    {
+      "name": "empty_ocr",
+      "asr": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "Vamos."
+        }
+      ],
+      "ocr": [],
+      "kept": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "Vamos."
+        }
+      ]
+    }
+  ],
+  "extract": [
+    {
+      "name": "span_gap",
+      "duration": 4.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "band": null,
+      "readings": [
+        [
+          0.0,
+          [
+            "First line."
+          ]
+        ],
+        [
+          0.4,
+          [
+            "First line."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "First line."
+          ]
+        ],
+        [
+          2.0,
+          [
+            "Second line."
+          ]
+        ],
+        [
+          2.4,
+          [
+            "Second line."
+          ]
+        ]
+      ],
+      "spans": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "observed_region": "bottom",
+      "output": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "First line."
+        },
+        {
+          "from": 1.8,
+          "to": 2.6,
+          "text": "Second line."
+        }
+      ]
+    },
+    {
+      "name": "band_edges",
+      "duration": 3.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": {
+        "times": [
+          0.35,
+          0.75,
+          1.15,
+          1.55,
+          1.95
+        ],
+        "pixels": [
+          300,
+          300,
+          300,
+          300,
+          300
+        ],
+        "change": [
+          0.95,
+          0.0,
+          0.0,
+          0.97,
+          0.0
+        ]
+      },
+      "readings": [
+        [
+          0.4,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "spans": [
+        [
+          0.0,
+          3.0
+        ]
+      ],
+      "observed_region": "bottom",
+      "output": [
+        {
+          "from": 0.35,
+          "to": 1.55,
+          "text": "Take the money now."
+        }
+      ]
+    },
+    {
+      "name": "coarse_no_band",
+      "duration": 2.0,
+      "step": 1.0,
+      "region": "top",
+      "intervals": null,
+      "band": {
+        "times": [
+          0.0
+        ],
+        "pixels": [
+          300
+        ],
+        "change": [
+          1.0
+        ]
+      },
+      "readings": [
+        [
+          0.0,
+          [
+            "One line."
+          ]
+        ],
+        [
+          1.0,
+          [
+            "Two line."
+          ]
+        ]
+      ],
+      "spans": [
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      "observed_region": "top",
+      "output": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "One line."
+        },
+        {
+          "from": 1.0,
+          "to": 1.5,
+          "text": "Two line."
+        }
+      ]
+    },
+    {
+      "name": "region_fallback",
+      "duration": 2.0,
+      "step": 0.4,
+      "region": "weird",
+      "intervals": null,
+      "band": null,
+      "readings": [
+        [
+          0.0,
+          [
+            "One line."
+          ]
+        ],
+        [
+          0.4,
+          [
+            "One line."
+          ]
+        ]
+      ],
+      "spans": [
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      "observed_region": "bottom",
+      "output": [
+        {
+          "from": 0.0,
+          "to": 0.6,
+          "text": "One line."
+        }
+      ]
+    }
+  ]
+}

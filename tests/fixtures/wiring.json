@@ -1,0 +1,327 @@
+{
+  "frame_ocr": [
+    {
+      "name": "ocr_only",
+      "duration": 4.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": null,
+      "readings": [
+        [
+          0.0,
+          [
+            "Where were you last night?"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Where were you last night?"
+          ]
+        ],
+        [
+          0.8,
+          [
+            "I was at home."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "I was at home."
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 0.8,
+          "text": "Where were you last night?"
+        },
+        {
+          "from": 0.8,
+          "to": 1.6,
+          "text": "I was at home."
+        }
+      ]
+    },
+    {
+      "name": "non_dialogue",
+      "duration": 4.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": null,
+      "readings": [
+        [
+          0.0,
+          [
+            "EP-81933566"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "EP-81933566"
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Where are you going now?"
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Where are you going now?"
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.8,
+          "to": 1.6,
+          "text": "Where are you going now?"
+        }
+      ]
+    },
+    {
+      "name": "band_edges",
+      "duration": 3.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": {
+        "times": [
+          0.35,
+          0.75,
+          1.15,
+          1.55,
+          1.95
+        ],
+        "pixels": [
+          300,
+          300,
+          300,
+          300,
+          300
+        ],
+        "change": [
+          0.95,
+          0.0,
+          0.0,
+          0.97,
+          0.0
+        ]
+      },
+      "readings": [
+        [
+          0.4,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          0.8,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "Take the money now."
+          ]
+        ],
+        [
+          1.6,
+          []
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.35,
+          "to": 1.55,
+          "text": "Take the money now."
+        }
+      ]
+    },
+    {
+      "name": "music_marker",
+      "duration": 3.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": null,
+      "readings": [
+        [
+          0.0,
+          [
+            "[music]"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "[music]"
+          ]
+        ],
+        [
+          0.8,
+          [
+            "We are here."
+          ]
+        ],
+        [
+          1.2,
+          [
+            "We are here."
+          ]
+        ]
+      ],
+      "output": [
+        {
+          "from": 0.8,
+          "to": 1.6,
+          "text": "We are here."
+        }
+      ]
+    }
+  ],
+  "asr_fill": [
+    {
+      "name": "english_fill_gap",
+      "duration": 8.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": null,
+      "english": true,
+      "readings": [
+        [
+          0.0,
+          [
+            "Where were you last night?"
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Where were you last night?"
+          ]
+        ],
+        [
+          1.2,
+          [
+            "I was at home."
+          ]
+        ],
+        [
+          1.6,
+          [
+            "I was at home."
+          ]
+        ],
+        [
+          2.0,
+          []
+        ]
+      ],
+      "asr": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "text": "Where were you last night?"
+        },
+        {
+          "from": 3.5,
+          "to": 4.5,
+          "text": "I know what you mean."
+        },
+        {
+          "from": 5.0,
+          "to": 6.0,
+          "text": "Let's go."
+        }
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 1.2,
+          "text": "Where were you last night?"
+        },
+        {
+          "from": 1.2,
+          "to": 1.8,
+          "text": "I was at home."
+        },
+        {
+          "from": 3.5,
+          "to": 4.5,
+          "text": "I know what you mean."
+        },
+        {
+          "from": 5.0,
+          "to": 6.0,
+          "text": "Let's go."
+        }
+      ]
+    },
+    {
+      "name": "spanish_no_fill",
+      "duration": 6.0,
+      "step": 0.4,
+      "region": "bottom",
+      "intervals": null,
+      "band": null,
+      "english": true,
+      "readings": [
+        [
+          0.0,
+          [
+            "Let's go home."
+          ]
+        ],
+        [
+          0.4,
+          [
+            "Let's go home."
+          ]
+        ],
+        [
+          0.8,
+          []
+        ]
+      ],
+      "asr": [
+        {
+          "from": 2.0,
+          "to": 3.0,
+          "text": "Vamos a la casa."
+        },
+        {
+          "from": 4.0,
+          "to": 5.0,
+          "text": "Te quiero."
+        }
+      ],
+      "output": [
+        {
+          "from": 0.0,
+          "to": 0.6,
+          "text": "Let's go home."
+        }
+      ]
+    }
+  ]
+}
