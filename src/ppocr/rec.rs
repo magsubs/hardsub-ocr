@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Derived from PaddlePaddle PaddleOCR/PaddleX (Apache-2.0); licensed under Apache-2.0 only,
+// unlike the rest of this crate. See THIRD_PARTY_NOTICES.md.
+
 //! PP-OCRv5 mobile recognizer: PP-LCNetV3 + a two-block SVTR encoder + CTC.
 //!
 //! Reference: PaddleX `pp_ocrv5_mobile_rec.py`, `pp_ocrv5_server_rec.py` and the

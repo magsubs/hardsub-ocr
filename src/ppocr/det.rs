@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Derived from PaddlePaddle PaddleOCR/PaddleX (Apache-2.0); licensed under Apache-2.0 only,
+// unlike the rest of this crate. See THIRD_PARTY_NOTICES.md.
+
 //! PP-OCRv5 mobile text detector: PP-LCNetV3 + RSEFPN + DB head, plus the
 //! deterministic DB postprocess (threshold → components → unclip).
 //!

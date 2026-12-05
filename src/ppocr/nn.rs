@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Derived from PaddlePaddle PaddleOCR/PaddleX (Apache-2.0); licensed under Apache-2.0 only,
+// unlike the rest of this crate. See THIRD_PARTY_NOTICES.md.
+
 //! Minimal candle layers used by the PP-OCR models.
 //!
 //! Only inference is required, so batchnorms are folded into a per-channel

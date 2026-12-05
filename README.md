@@ -113,9 +113,14 @@ Treat these as anecdotal, not a benchmark.
 
 ## License
 
-Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
-[MIT license](LICENSE-MIT) at your option. Parts derived from PaddleOCR/PaddleX
-and the downloaded model weights are Apache-2.0; see
+Except for `src/ppocr/`, this crate is licensed under either of
+[Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your
+option.
+
+`src/ppocr/` (the PP-OCRv5 network and pre/post-processing) is a derivative of
+PaddlePaddle PaddleOCR/PaddleX Apache-2.0 code and is licensed under
+**Apache-2.0 only**. The downloaded model weights are Apache-2.0 as well. The
+crate's SPDX expression is therefore `(MIT OR Apache-2.0) AND Apache-2.0`; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 中文说明

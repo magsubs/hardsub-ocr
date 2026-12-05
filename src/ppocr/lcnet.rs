@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Derived from PaddlePaddle PaddleOCR/PaddleX (Apache-2.0); licensed under Apache-2.0 only,
+// unlike the rest of this crate. See THIRD_PARTY_NOTICES.md.
+
 //! PP-LCNetV3 backbone, ported from PaddleX `pplcnetv3.py`.
 //!
 //! Every block is a re-parameterizable layer: four symmetric convolutions, an

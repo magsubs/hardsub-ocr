@@ -7,12 +7,21 @@
 - License: Apache License 2.0
 - Copyright (c) PaddlePaddle Authors.
 
-This crate contains an independent Rust re-implementation, on top of candle, of
-the PP-OCRv5 *mobile* text detector (PP-LCNet backbone + DB head) and text
-recognizer (PP-LCNet backbone + SVTR neck + CTC head), including the
-pre-/post-processing parameters (input normalization, DB box thresholds and
-unclip ratio, CTC greedy decoding). The network architecture and these
-parameters are derived from PaddleOCR. No PaddleOCR source code is copied.
+`src/ppocr/` is a Rust/candle translation of the PP-OCRv5 *mobile* text
+detector (PP-LCNetV3 backbone + RSEFPN neck + DB head) and text recognizer
+(PP-LCNetV3 backbone + SVTR encoder + CTC head), based on the model definitions
+in PaddleX (`pplcnetv3.py`, `pp_ocrv5_mobile_det.py`, `pp_ocrv5_mobile_rec.py`)
+and the parameters in the models' `inference.yml` / `preprocessor_config.json`
+(input size and normalization, DB thresholds and unclip ratio, CTC greedy
+decoding). It is a derivative work of those Apache-2.0 files. Modifications:
+rewritten from Python/Paddle to Rust/candle, inference only, with a custom Metal
+depthwise-convolution kernel on macOS.
+
+**Licensing of `src/ppocr/`:** because it is a derivative of Apache-2.0 code,
+every file under `src/ppocr/` is licensed under the Apache License 2.0 only
+(`SPDX-License-Identifier: Apache-2.0` header in each file). The MIT option
+that applies to the rest of this crate does not apply to `src/ppocr/`. The
+crate-level SPDX expression is `(MIT OR Apache-2.0) AND Apache-2.0`.
 
 ### Model weights and character dictionary (downloaded, not redistributed)
 

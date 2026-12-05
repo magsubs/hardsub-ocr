@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+// Derived from PaddlePaddle PaddleOCR/PaddleX (Apache-2.0); licensed under Apache-2.0 only,
+// unlike the rest of this crate. See THIRD_PARTY_NOTICES.md.
+
 //! Candle PP-OCRv5 mobile detector + recognizer behind `FrameOcrEngine`.
 //!
 //! Models are the official Apache-2.0 safetensors published by PaddlePaddle on

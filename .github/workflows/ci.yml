@@ -10,7 +10,12 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest is Apple Silicon: compiles and unit-tests the Metal path.
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -21,5 +26,5 @@ jobs:
         run: cargo fmt --all -- --check
       - name: clippy
         run: cargo clippy --all-targets --locked -- -D warnings
-      - name: test (CPU; Metal code is macOS-only via cfg)
+      - name: test (real-model tests stay #[ignore])
         run: cargo test --locked
